@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POWERGYM — Fuerza, Hipertrofia &amp; Alto Rendimiento</title>
+    <meta name="description" content="Entrenamiento de fuerza real, musculación, cross training, halterofilia y boxeo en Buenos Aires. Equipamiento olímpico, coaches certificados y pase libre 24/7.">
+
+    <!-- Google Fonts: Barlow Condensed (Display), Space Grotesk (UI) & JetBrains Mono (Telemetry/Metrics) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        carbon: {
+                            950: '#070709',
+                            900: '#0B0B0D',
+                            800: '#141519',
+                            700: '#1E2026',
+                            600: '#2B2E36'
+                        },
+                        volt: {
+                            400: '#D9FF40',
+                            500: '#CCFF00',
+                            600: '#A8D400'
+                        },
+                        ember: {
+                            500: '#FF4500',
+                            600: '#D93800'
+                        },
+                        chalk: {
+                            50: '#FAF9F6',
+                            100: '#F3F3F0',
+                            300: '#B8B8B2',
+                            400: '#8E8E88'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Barlow Condensed"', 'sans-serif'],
+                        sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    animation: {
+                        'ticker': 'ticker 28s linear infinite'
+                    },
+                    keyframes: {
+                        ticker: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0B0D;
+            color: #F3F3F0;
+            overflow-x: hidden;
+        }
+
+        /* Grilla técnica industrial sutil */
+        .tech-grid {
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Corte diagonal arquitectónico */
+        .clip-angle {
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
+        }
+
+        .clip-btn {
+            clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+        }
+
+        /* Glassmorphism oscuro acero */
+        .steel-glass {
+            background: rgba(20, 21, 25, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(243, 243, 240, 0.09);
+        }
+
+        /* Reveal on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scrollbar industrial */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0B0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2B2E36;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #CCFF00;
+        }
+
+        .ticker-wrap:hover .animate-ticker {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-volt-500 selection:text-carbon-950">
+
+    <!-- ==========================================
+         1. HEADER / NAVBAR TÉCNICO
+    =========================================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 steel-glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-18 py-3.5 flex items-center justify-between">
+            <!-- Logo PowerGym -->
+            <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-10 h-10 bg-volt-500 text-carbon-950 flex items-center justify-center font-display font-black text-2xl tracking-tighter clip-btn group-hover:bg-white transition-colors">
+                    PG
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display text-2xl sm:text-3xl font-black tracking-tight uppercase leading-none text-chalk-100">
+                        POWER<span class="text-volt-500">GYM</span>
+                    </span>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-chalk-400">Strength &amp; Conditioning</span>
+                </div>
+            </a>
+
+            <!-- Navegación Desktop -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-chalk-300">
+                <a href="#disciplinas" class="hover:text-volt-500 transition-colors uppercase tracking-wider text-xs font-semibold">Disciplinas</a>
+                <a href="#horarios" class="hover:text-volt-500 transition-colors uppercase tracking-wider text-xs font-semibold">Grilla de Clases</a>
+                <a href="#calculadora" class="hover:text-volt-500 transition-colors uppercase tracking-wider text-xs font-semibold">Calculá tu Plan</a>
+                <a href="#membresias" class="hover:text-volt-500 transition-colors uppercase tracking-wider text-xs font-semibold">Membresías</a>
+                <a href="#staff" class="hover:text-volt-500 transition-colors uppercase tracking-wider text-xs font-semibold">El Templo</a>
+            </nav>
+
+            <!-- CTA Navbar -->
+            <div class="flex items-center gap-3">
+                <button onclick="openTrialModal()" class="bg-volt-500 hover:bg-volt-400 text-carbon-950 font-display font-extrabold uppercase tracking-wider text-sm sm:text-base px-5 py-2.5 clip-btn transition-all active:scale-95 shadow-lg shadow-volt-500/15">
+                    Pase Gratis 24hs
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. HERO SECTION DE ALTO IMPACTO
+    =========================================== -->
+    <section class="relative min-h-screen flex flex-col justify-between pt-28 pb-10 px-4 sm:px-8 overflow-hidden bg-carbon-950 tech-grid">
+        <!-- Imagen de fondo dramática -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=85" 
+                onerror="this.src='https://placehold.co/1920x1080/0B0B0D/CCFF00?text=POWERGYM+ARENA'"
+                alt="Atleta entrenando con barra olímpica en gimnasio oscuro" 
+                class="w-full h-full object-cover object-center opacity-40 grayscale contrast-125"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-carbon-950 via-carbon-950/85 to-carbon-950/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-carbon-900 via-transparent to-carbon-950/80"></div>
+        </div>
+
+        <!-- Contenido Hero -->
+        <div class="relative z-10 max-w-7xl mx-auto w-full my-auto py-10 lg:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+                <div class="lg:col-span-8">
+                    <!-- Indicador de Aforo en Vivo -->
+                    <div class="inline-flex flex-wrap items-center gap-3 px-4 py-2 bg-carbon-800/90 border border-white/10 mb-7">
+                        <span class="flex items-center gap-2 font-mono text-xs text-volt-500 font-bold uppercase">
+                            <span class="w-2.5 h-2.5 rounded-full bg-volt-500 animate-ping"></span>
+                            AFORO EN VIVO: <span id="live-occupancy">64%</span>
+                        </span>
+                        <span class="text-white/20">|</span>
+                        <span id="occupancy-status" class="font-mono text-xs text-chalk-300">TURNO IDEAL • RACKS LIBRES</span>
+                    </div>
+
+                    <!-- Titular Brutalista Condensado -->
+                    <h1 class="font-display font-black uppercase text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem] leading-[0.92] tracking-tight text-chalk-100 mb-6">
+                        SIN EXCUSAS.<br>
+                        <span class="text-volt-500 italic">PURO HIERRO</span><br>
+                        Y POTENCIA.
+                    </h1>
+
+                    <p class="text-chalk-300 text-base sm:text-lg md:text-xl max-w-2xl leading-relaxed mb-9 font-normal">
+                        Equipamiento olímpico calibrado, plataformas de levantamiento, zona funcional de alto impacto y programación real diseñada por preparadores físicos. Vení a entrenar en serio en Palermo.
+                    </p>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                        <button onclick="openTrialModal()" class="bg-volt-500 hover:bg-volt-400 text-carbon-950 font-display font-black uppercase tracking-wider text-lg px-8 py-4 clip-btn transition-all hover:translate-x-1 flex items-center justify-center gap-3 shadow-xl shadow-volt-500/20">
+                            <span>Reclamar Pase de Prueba Gratis</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </button>
+                        <a href="#membresias" class="px-8 py-4 border border-white/20 hover:border-volt-500 bg-carbon-900/70 hover:bg-carbon-800 text-chalk-100 font-display font-bold uppercase tracking-wider text-lg text-center transition-all">
+                            Ver Planes y Aranceles
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Panel Telemetría Lateral (Desktop) -->
+                <div class="lg:col-span-4">
+                    <div class="steel-glass p-6 border-l-4 border-volt-500 space-y-5">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <span class="font-mono text-xs uppercase tracking-widest text-chalk-400">ESTADO DE SEDE PALERMO</span>
+                            <span class="font-mono text-xs text-volt-500 font-bold">ABIERTO 24/7</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <span class="font-mono text-3xl font-bold text-chalk-100 block">1.400<span class="text-volt-500 text-lg">m²</span></span>
+                                <span class="text-xs text-chalk-400 uppercase tracking-wider">Superficie Entrenable</span>
+                            </div>
+                            <div>
+                                <span class="font-mono text-3xl font-bold text-chalk-100 block">14</span>
+                                <span class="text-xs text-chalk-400 uppercase tracking-wider">Racks Olímpicos</span>
+                            </div>
+                            <div>
+                                <span class="font-mono text-3xl font-bold text-chalk-100 block">+45</span>
+                                <span class="text-xs text-chalk-400 uppercase tracking-wider">Clases Semanales</span>
+                            </div>
+                            <div>
+                                <span class="font-mono text-3xl font-bold text-ember-500 block">0%</span>
+                                <span class="text-xs text-chalk-400 uppercase tracking-wider">Matrícula este mes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ticker de Disciplinas -->
+        <div class="relative z-10 max-w-7xl mx-auto w-full pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-chalk-400">
+            <span>📍 AV. CÓRDOBA 4850, PALERMO SOHO — CABA</span>
+            <span>⏱️ LUN A VIE: 06:00 A 23:30 HS • SÁB Y DOM: 08:00 A 20:00 HS • SOCIOS ELITE: 24/7</span>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. CINTA DE ALTO VOLTAJE (MARQUEE)
+    =========================================== -->
+    <div class="bg-volt-500 text-carbon-950 py-3 overflow-hidden ticker-wrap select-none border-y border-carbon-950">
+        <div class="flex whitespace-nowrap animate-ticker font-display font-black uppercase text-lg sm:text-xl tracking-wider">
+            <div class="flex items-center gap-8 px-4">
+                <span>MUSCULACIÓN &amp; HIPERTROFIA</span>
+                <span>⚡</span>
+                <span>CROSS TRAINING DE ALTA INTENSIDAD</span>
+                <span>⚡</span>
+                <span>HALTEROFILIA OLÍMPICA</span>
+                <span>⚡</span>
+                <span>BOXEO &amp; STRIKING</span>
+                <span>⚡</span>
+                <span>DISCOS CALIBRADOS ELEIKO / ROGUE</span>
+                <span>⚡</span>
+                <span>SIN CONTRATOS DE PERMANENCIA</span>
+                <span>⚡</span>
+            </div>
+            <div class="flex items-center gap-8 px-4" aria-hidden="true">
+                <span>MUSCULACIÓN &amp; HIPERTROFIA</span>
+                <span>⚡</span>
+                <span>CROSS TRAINING DE ALTA INTENSIDAD</span>
+                <span>⚡</span>
+                <span>HALTEROFILIA OLÍMPICA</span>
+                <span>⚡</span>
+                <span>BOXEO &amp; STRIKING</span>
+                <span>⚡</span>
+                <span>DISCOS CALIBRADOS ELEIKO / ROGUE</span>
+                <span>⚡</span>
+                <span>SIN CONTRATOS DE PERMANENCIA</span>
+                <span>⚡</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         4. DISCIPLINAS & ZONAS DE ENTRENAMIENTO
+    =========================================== -->
+    <section id="disciplinas" class="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+            <div>
+                <span class="font-mono text-xs font-bold uppercase tracking-[0.25em] text-volt-500 block mb-2">// 01. ARQUITECTURA DE ENTRENAMIENTO</span>
+                <h2 class="font-display font-black uppercase text-4xl sm:text-6xl text-chalk-100 leading-none">
+                    Zonas &amp; Disciplinas
+                </h2>
+            </div>
+            <p class="text-chalk-300 max-w-md text-sm sm:text-base">
+                Cada sector fue diseñado acústica y biomecánicamente para que entrenes sin esperar máquinas ni improvisar rutinas.
+            </p>
+        </div>
+
+        <!-- Tabs de Disciplinas -->
+        <div class="flex flex-wrap gap-2 sm:gap-3 mb-8 reveal" id="discipline-tabs">
+            <button data-disc="musculacion" class="disc-btn active px-5 py-3 font-display font-bold uppercase tracking-wider text-sm sm:text-base bg-volt-500 text-carbon-950 transition-all">
+                Musculación &amp; Hipertrofia
+            </button>
+            <button data-disc="cross" class="disc-btn px-5 py-3 font-display font-bold uppercase tracking-wider text-sm sm:text-base bg-carbon-800 text-chalk-300 hover:bg-carbon-700 border border-white/10 transition-all">
+                Cross Training / Funcional
+            </button>
+            <button data-disc="halterofilia" class="disc-btn px-5 py-3 font-display font-bold uppercase tracking-wider text-sm sm:text-base bg-carbon-800 text-chalk-300 hover:bg-carbon-700 border border-white/10 transition-all">
+                Halterofilia &amp; Fuerza
+            </button>
+            <button data-disc="boxeo" class="disc-btn px-5 py-3 font-display font-bold uppercase tracking-wider text-sm sm:text-base bg-carbon-800 text-chalk-300 hover:bg-carbon-700 border border-white/10 transition-all">
+                Boxeo &amp; Combate
+            </button>
+        </div>
+
+        <!-- Panel Detalle de Disciplina -->
+        <div id="discipline-panel" class="bg-carbon-800 border border-white/10 clip-angle overflow-hidden reveal">
+            <!-- Contenido renderizado por JS -->
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. GRILLA DE CLASES INTERACTIVA EN VIVO
+    =========================================== -->
+    <section id="horarios" class="py-20 sm:py-28 bg-carbon-800/60 border-y border-white/10 px-4 sm:px-8 tech-grid">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-[0.25em] text-ember-500 block mb-2">// 02. PROGRAMACIÓN SEMANAL</span>
+                    <h2 class="font-display font-black uppercase text-4xl sm:text-6xl text-chalk-100 leading-none">
+                        Grilla de Clases &amp; Cupos
+                    </h2>
+                </div>
+
+                <!-- Filtros Día y Disciplina -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex bg-carbon-900 p-1 border border-white/10" id="day-filters">
+                        <button data-day="Lunes" class="day-btn px-3.5 py-2 font-mono text-xs font-bold uppercase bg-volt-500 text-carbon-950">LUN</button>
+                        <button data-day="Martes" class="day-btn px-3.5 py-2 font-mono text-xs font-bold uppercase text-chalk-300 hover:text-white">MAR</button>
+                        <button data-day="Miércoles" class="day-btn px-3.5 py-2 font-mono text-xs font-bold uppercase text-chalk-300 hover:text-white">MIÉ</button>
+                        <button data-day="Jueves" class="day-btn px-3.5 py-2 font-mono text-xs font-bold uppercase text-chalk-300 hover:text-white">JUE</button>
+                        <button data-day="Viernes" class="day-btn px-3.5 py-2 font-mono text-xs font-bold uppercase text-chalk-300 hover:text-white">VIE</button>
+                        <button data-day="Sábado" class="day-btn px-3.5 py-2 font-mono text-xs font-bold uppercase text-chalk-300 hover:text-white">SÁB</button>
+                    </div>
+
+                    <select id="schedule-disc-filter" aria-label="Filtrar por disciplina" class="bg-carbon-900 border border-white/15 text-chalk-100 font-mono text-xs uppercase px-4 py-2.5 focus:outline-none focus:border-volt-500">
+                        <option value="Todas">Todas las disciplinas</option>
+                        <option value="Cross Training">Cross Training</option>
+                        <option value="Halterofilia">Halterofilia</option>
+                        <option value="Boxeo Técnico">Boxeo Técnico</option>
+                        <option value="GAP & Core">GAP &amp; Core</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tabla / Lista de Clases -->
+            <div id="schedule-list" class="space-y-3 reveal">
+                <!-- Renderizado dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. CALCULADORA INTERACTIVA DE MACROS & PLAN IDEAL
+    =========================================== -->
+    <section id="calculadora" class="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal">
+            <!-- Formulario -->
+            <div class="lg:col-span-6 bg-carbon-800 border border-white/10 p-7 sm:p-10">
+                <span class="font-mono text-xs font-bold uppercase tracking-[0.25em] text-volt-500 block mb-2">// 03. DIAGNÓSTICO DE RENDIMIENTO</span>
+                <h2 class="font-display font-black uppercase text-4xl sm:text-5xl text-chalk-100 leading-none mb-3">
+                    Calculá tu Plan Ideal
+                </h2>
+                <p class="text-chalk-300 text-sm mb-7">
+                    Ingresá tus parámetros corporales y objetivo principal para estimar tus requerimientos calóricos, proteína diaria y el programa recomendado en PowerGym.
+                </p>
+
+                <form id="macro-form" class="space-y-5" onsubmit="calculatePlan(event)">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="calc-weight" class="block font-mono text-xs uppercase text-chalk-400 mb-1.5">Peso Actual (kg)</label>
+                            <input type="number" id="calc-weight" min="40" max="200" value="78" required class="w-full bg-carbon-900 border border-white/15 px-4 py-3 font-mono text-lg text-chalk-100 focus:outline-none focus:border-volt-500">
+                        </div>
+                        <div>
+                            <label for="calc-height" class="block font-mono text-xs uppercase text-chalk-400 mb-1.5">Altura (cm)</label>
+                            <input type="number" id="calc-height" min="140" max="220" value="176" required class="w-full bg-carbon-900 border border-white/15 px-4 py-3 font-mono text-lg text-chalk-100 focus:outline-none focus:border-volt-500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="calc-goal" class="block font-mono text-xs uppercase text-chalk-400 mb-1.5">Objetivo Principal</label>
+                            <select id="calc-goal" class="w-full bg-carbon-900 border border-white/15 px-4 py-3 text-sm text-chalk-100 focus:outline-none focus:border-volt-500">
+                                <option value="hipertrofia">Ganar Masa Muscular (Hipertrofia)</option>
+                                <option value="definicion">Oxidación de Grasa / Definición</option>
+                                <option value="fuerza">Fuerza Máxima &amp; Potencia</option>
+                                <option value="rendimiento">Resistencia &amp; Acondicionamiento</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="calc-days" class="block font-mono text-xs uppercase text-chalk-400 mb-1.5">Frecuencia Semanal</label>
+                            <select id="calc-days" class="w-full bg-carbon-900 border border-white/15 px-4 py-3 text-sm text-chalk-100 focus:outline-none focus:border-volt-500">
+                                <option value="3">3 días por semana</option>
+                                <option value="4" selected>4 días por semana</option>
+                                <option value="5">5 o más días por semana</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-volt-500 hover:bg-volt-400 text-carbon-950 font-display font-black uppercase tracking-wider text-lg clip-btn transition-all active:scale-95">
+                        Calcular Macros y Programa
+                    </button>
+                </form>
+            </div>
+
+            <!-- Resultados en tiempo real -->
+            <div class="lg:col-span-6">
+                <div id="calc-result-card" class="bg-carbon-950 border-2 border-volt-500/40 p-7 sm:p-10 relative overflow-hidden">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                        <span class="font-mono text-xs uppercase tracking-widest text-volt-500">REPORTE BIOMÉTRICO ESTIMADO</span>
+                        <span id="res-bmi-badge" class="font-mono text-xs px-2.5 py-1 bg-carbon-800 text-chalk-300">IMC: 25.2</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 mb-8">
+                        <div class="bg-carbon-800/90 p-4 border-t-2 border-volt-500">
+                            <span class="font-mono text-[11px] uppercase text-chalk-400 block mb-1">Calorías / Día</span>
+                            <span id="res-kcal" class="font-mono text-2xl sm:text-3xl font-bold text-chalk-100">2.680</span>
+                            <span class="font-mono text-[10px] text-volt-500 block">KCAL OBJETIVO</span>
+                        </div>
+                        <div class="bg-carbon-800/90 p-4 border-t-2 border-ember-500">
+                            <span class="font-mono text-[11px] uppercase text-chalk-400 block mb-1">Proteína</span>
+                            <span id="res-protein" class="font-mono text-2xl sm:text-3xl font-bold text-chalk-100">156g</span>
+                            <span class="font-mono text-[10px] text-ember-500 block">2.0g / KG PESO</span>
+                        </div>
+                        <div class="bg-carbon-800/90 p-4 border-t-2 border-chalk-300">
+                            <span class="font-mono text-[11px] uppercase text-chalk-400 block mb-1">Carbohidratos</span>
+                            <span id="res-carbs" class="font-mono text-2xl sm:text-3xl font-bold text-chalk-100">315g</span>
+                            <span class="font-mono text-[10px] text-chalk-400 block">ENERGÍA NETA</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-carbon-800 p-5 border-l-4 border-ember-500 mb-6">
+                        <span class="font-mono text-xs uppercase text-ember-500 font-bold block mb-1">RECOMENDACIÓN POWERGYM</span>
+                        <h3 id="res-plan-title" class="font-display font-black uppercase text-2xl text-chalk-100 mb-1">
+                            Plan Full Power + Rutina Dividida Upper/Lower
+                        </h3>
+                        <p id="res-plan-desc" class="text-xs sm:text-sm text-chalk-300 leading-relaxed">
+                            Ideal para maximizar síntesis proteica combinando 3 sesiones de sobrecarga progresiva en sala y 1 sesión metabólica grupal.
+                        </p>
+                    </div>
+
+                    <button onclick="openTrialModal()" class="w-full py-3.5 border border-volt-500 text-volt-500 hover:bg-volt-500 hover:text-carbon-950 font-display font-bold uppercase tracking-wider text-base transition-colors">
+                        Probar este esquema con un Coach →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         7. MEMBRESÍAS & ARANCELES (ARS $)
+    =========================================== -->
+    <section id="membresias" class="py-20 sm:py-28 bg-carbon-800/50 border-t border-white/10 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="font-mono text-xs font-bold uppercase tracking-[0.25em] text-volt-500 block mb-2">// 04. INVERSIÓN EN TU RENDIMIENTO</span>
+                <h2 class="font-display font-black uppercase text-4xl sm:text-6xl text-chalk-100 leading-none mb-4">
+                    Membresías Sin Letra Chica
+                </h2>
+                <p class="text-chalk-300 text-sm sm:text-base mb-8">
+                    Sin débitos automáticos ocultos ni penalidades de baja. Elegí modalidad mensual o asegurá tu progreso con el abono trimestral.
+                </p>
+
+                <!-- Toggle Mensual vs Trimestral -->
+                <div class="inline-flex items-center bg-carbon-950 p-1.5 border border-white/15">
+                    <button id="billing-monthly" onclick="setBilling('monthly')" class="px-5 py-2.5 font-mono text-xs font-bold uppercase bg-volt-500 text-carbon-950 transition-all">
+                        Pago Mensual
+                    </button>
+                    <button id="billing-quarterly" onclick="setBilling('quarterly')" class="px-5 py-2.5 font-mono text-xs font-bold uppercase text-chalk-300 hover:text-white transition-all flex items-center gap-2">
+                        <span>Trimestral</span>
+                        <span class="px-1.5 py-0.5 bg-ember-500 text-white text-[10px]">-20% OFF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cards de Planes -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch reveal">
+                <!-- Plan 1: Base -->
+                <div class="bg-carbon-900 border border-white/10 p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-mono text-xs uppercase tracking-widest text-chalk-400">NIVEL 01</span>
+                            <span class="font-mono text-xs text-chalk-400">SIN MATRÍCULA</span>
+                        </div>
+                        <h3 class="font-display font-black uppercase text-3xl text-chalk-100 mb-2">Plan Base Hierro</h3>
+                        <p class="text-xs text-chalk-400 mb-6">Acceso total a sala de musculación, pesos libres y zona cardio.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-white/10">
+                            <span class="font-mono text-4xl sm:text-5xl font-bold text-chalk-100" data-price-monthly="34900" data-price-quarterly="27900">$ 34.900</span>
+                            <span class="font-mono text-xs text-chalk-400 block mt-1" id="billing-note-1">/ mes (Abono mensual)</span>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-chalk-300 mb-8">
+                            <li class="flex items-center gap-2.5"><span class="text-volt-500 font-bold">✓</span> Pase libre sala de musculación</li>
+                            <li class="flex items-center gap-2.5"><span class="text-volt-500 font-bold">✓</span> Rutina inicial personalizada en app</li>
+                            <li class="flex items-center gap-2.5"><span class="text-volt-500 font-bold">✓</span> Vestuarios y lockers diarios</li>
+                            <li class="flex items-center gap-2.5 text-chalk-400/50"><span>✕</span> Clases grupales (Cross / Boxeo)</li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPlan('Plan Base Hierro')" class="w-full py-3.5 border border-white/25 hover:border-volt-500 hover:text-volt-500 font-display font-bold uppercase tracking-wider text-base transition-colors">
+                        Asociarme a Plan Base
+                    </button>
+                </div>
+
+                <!-- Plan 2: Full Power (Destacado) -->
+                <div class="bg-carbon-800 border-2 border-volt-500 p-8 flex flex-col justify-between relative shadow-2xl shadow-volt-500/10">
+                    <div class="absolute -top-3.5 right-6 bg-volt-500 text-carbon-950 font-mono text-xs font-bold uppercase px-3 py-1">
+                        ⚡ MÁS ELEGIDO
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-mono text-xs uppercase tracking-widest text-volt-500">NIVEL 02</span>
+                            <span class="font-mono text-xs text-volt-500">ACCESO TOTAL</span>
+                        </div>
+                        <h3 class="font-display font-black uppercase text-3xl text-chalk-100 mb-2">Plan Full Power</h3>
+                        <p class="text-xs text-chalk-300 mb-6">Musculación libre + todas las clases grupales y evaluación antropométrica.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-white/10">
+                            <span class="font-mono text-4xl sm:text-5xl font-bold text-volt-500" data-price-monthly="46900" data-price-quarterly="37500">$ 46.900</span>
+                            <span class="font-mono text-xs text-chalk-300 block mt-1" id="billing-note-2">/ mes (Abono mensual)</span>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-chalk-100 mb-8">
+                            <li class="flex items-center gap-2.5"><span class="text-volt-500 font-bold">✓</span> Todo lo incluido en Plan Base</li>
+                            <li class="flex items-center gap-2.5"><span class="text-volt-500 font-bold">✓</span> Clases ilimitadas (Cross, Boxeo, Halterofilia)</li>
+                            <li class="flex items-center gap-2.5"><span class="text-volt-500 font-bold">✓</span> Evaluación física + composición corporal</li>
+                            <li class="flex items-center gap-2.5"><span class="text-volt-500 font-bold">✓</span> 2 pases de invitado por mes</li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPlan('Plan Full Power')" class="w-full py-4 bg-volt-500 hover:bg-volt-400 text-carbon-950 font-display font-black uppercase tracking-wider text-lg clip-btn transition-all">
+                        Activar Full Power
+                    </button>
+                </div>
+
+                <!-- Plan 3: Elite Performance -->
+                <div class="bg-carbon-900 border border-white/10 p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-mono text-xs uppercase tracking-widest text-ember-500">NIVEL 03</span>
+                            <span class="font-mono text-xs text-ember-500">24/7 + NUTRICIÓN</span>
+                        </div>
+                        <h3 class="font-display font-black uppercase text-3xl text-chalk-100 mb-2">Elite Performance</h3>
+                        <p class="text-xs text-chalk-400 mb-6">Para atletas y socios que buscan seguimiento integral y acceso 24 horas.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-white/10">
+                            <span class="font-mono text-4xl sm:text-5xl font-bold text-chalk-100" data-price-monthly="64900" data-price-quarterly="51900">$ 64.900</span>
+                            <span class="font-mono text-xs text-chalk-400 block mt-1" id="billing-note-3">/ mes (Abono mensual)</span>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-chalk-300 mb-8">
+                            <li class="flex items-center gap-2.5"><span class="text-ember-500 font-bold">✓</span> Todo lo incluido en Full Power</li>
+                            <li class="flex items-center gap-2.5"><span class="text-ember-500 font-bold">✓</span> Acceso biométrico 24/7 los 365 días</li>
+                            <li class="flex items-center gap-2.5"><span class="text-ember-500 font-bold">✓</span> Plan nutricional mensual con deportólogo</li>
+                            <li class="flex items-center gap-2.5"><span class="text-ember-500 font-bold">✓</span> Zona Recovery (crioterapia + pistolas percusión)</li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPlan('Elite Performance')" class="w-full py-3.5 border border-ember-500 text-ember-500 hover:bg-ember-500 hover:text-white font-display font-bold uppercase tracking-wider text-base transition-colors">
+                        Unirme a Elite
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         8. EL TEMPLO & HEAD COACHES
+    =========================================== -->
+    <section id="staff" class="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="mb-12 reveal">
+            <span class="font-mono text-xs font-bold uppercase tracking-[0.25em] text-volt-500 block mb-2">// 05. EQUIPO TÉCNICO</span>
+            <h2 class="font-display font-black uppercase text-4xl sm:text-6xl text-chalk-100 leading-none">
+                Coaches que Entrenan de Verdad
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
+            <!-- Coach 1 -->
+            <article class="bg-carbon-800 border border-white/10 group overflow-hidden">
+                <div class="aspect-[4/3] overflow-hidden bg-carbon-950 relative">
+                    <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x450/141519/CCFF00?text=Head+Coach'" alt="Martín Acosta Head Coach" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                    <span class="absolute bottom-3 left-3 bg-carbon-950/90 border border-volt-500/40 text-volt-500 font-mono text-[11px] px-3 py-1">HEAD OF STRENGTH</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-display font-black uppercase text-2xl text-chalk-100">Martín Acosta</h3>
+                    <p class="font-mono text-xs text-chalk-400 mb-3">Lic. Alto Rendimiento • NSCA-CSCS</p>
+                    <p class="text-sm text-chalk-300 leading-relaxed">Especialista en hipertrofia mecánica, periodización de fuerza y rehabilitación post-lesión deportiva.</p>
+                </div>
+            </article>
+
+            <!-- Coach 2 -->
+            <article class="bg-carbon-800 border border-white/10 group overflow-hidden">
+                <div class="aspect-[4/3] overflow-hidden bg-carbon-950 relative">
+                    <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x450/141519/CCFF00?text=Coach+Cross'" alt="Camila Vega Coach Funcional" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                    <span class="absolute bottom-3 left-3 bg-carbon-950/90 border border-ember-500/40 text-ember-500 font-mono text-[11px] px-3 py-1">CROSS &amp; METCON</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-display font-black uppercase text-2xl text-chalk-100">Camila Vega</h3>
+                    <p class="font-mono text-xs text-chalk-400 mb-3">CrossFit L2 • Atleta Nacional</p>
+                    <p class="text-sm text-chalk-300 leading-relaxed">Dirige los bloques metabólicos de alta intensidad, gimnásticos y acondicionamiento cardiovascular.</p>
+                </div>
+            </article>
+
+            <!-- Coach 3 -->
+            <article class="bg-carbon-800 border border-white/10 group overflow-hidden">
+                <div class="aspect-[4/3] overflow-hidden bg-carbon-950 relative">
+                    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x450/141519/CCFF00?text=Coach+Boxeo'" alt="Facundo Ríos Coach Boxeo" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                    <span class="absolute bottom-3 left-3 bg-carbon-950/90 border border-volt-500/40 text-volt-500 font-mono text-[11px] px-3 py-1">BOXEO &amp; STRIKING</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-display font-black uppercase text-2xl text-chalk-100">Facundo Ríos</h3>
+                    <p class="font-mono text-xs text-chalk-400 mb-3">Entrenador FAB • Ex Boxeador Amateur</p>
+                    <p class="text-sm text-chalk-300 leading-relaxed">Técnica de golpeo, desplazamiento, trabajo en bolsas pesadas y descarga de estrés de alto impacto.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         9. FOOTER INDUSTRIAL
+    =========================================== -->
+    <footer class="bg-carbon-950 border-t border-white/10 py-14 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+            <div>
+                <span class="font-display font-black text-3xl uppercase tracking-tight text-chalk-100 block">
+                    POWER<span class="text-volt-500">GYM</span>
+                </span>
+                <p class="font-mono text-xs text-chalk-400 mt-1">AV. CÓRDOBA 4850, PALERMO • BUENOS AIRES, ARGENTINA</p>
+            </div>
+            <div class="flex flex-wrap gap-6 font-mono text-xs text-chalk-400">
+                <a href="#disciplinas" class="hover:text-volt-500">DISCIPLINAS</a>
+                <a href="#horarios" class="hover:text-volt-500">HORARIOS</a>
+                <a href="#calculadora" class="hover:text-volt-500">CALCULADORA</a>
+                <a href="#membresias" class="hover:text-volt-500">MEMBRESÍAS</a>
+            </div>
+            <p class="font-mono text-xs text-chalk-400/60">© 2026 POWERGYM ARGENTINA.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         MODAL PASE DE PRUEBA GRATIS / RESERVA
+    =========================================== -->
+    <div id="trial-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-carbon-950/85 backdrop-blur-md">
+        <div class="bg-carbon-800 border-2 border-volt-500 max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeTrialModal()" aria-label="Cerrar ventana" class="absolute top-4 right-4 w-9 h-9 bg-carbon-900 hover:bg-ember-500 text-chalk-100 flex items-center justify-center font-mono font-bold transition-colors">
+                ✕
+            </button>
+
+            <!-- Paso 1: Formulario -->
+            <div id="modal-step-form">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-volt-500 block mb-1">ACCESO INVITADO SIN CARGO</span>
+                <h3 id="modal-title" class="font-display font-black uppercase text-3xl sm:text-4xl text-chalk-100 mb-2">
+                    Reclamá tu Pase de Prueba
+                </h3>
+                <p id="modal-subtitle" class="text-xs sm:text-sm text-chalk-300 mb-6">
+                    Vení a entrenar un día completo gratis. Probá nuestras instalaciones o sumate a una clase grupal con un coach.
+                </p>
+
+                <form onsubmit="generatePass(event)" class="space-y-4">
+                    <div>
+                        <label for="pass-name" class="block font-mono text-xs uppercase text-chalk-400 mb-1">Nombre y Apellido</label>
+                        <input type="text" id="pass-name" required placeholder="Ej: Lucas Fernández" class="w-full bg-carbon-900 border border-white/15 px-4 py-3 text-sm text-chalk-100 focus:outline-none focus:border-volt-500">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="pass-day" class="block font-mono text-xs uppercase text-chalk-400 mb-1">Día Preferido</label>
+                            <select id="pass-day" class="w-full bg-carbon-900 border border-white/15 px-4 py-3 text-sm text-chalk-100 focus:outline-none focus:border-volt-500">
+                                <option value="Hoy / Próximo día hábil">Hoy / Próximo día hábil</option>
+                                <option value="Lunes">Lunes</option>
+                                <option value="Martes">Martes</option>
+                                <option value="Miércoles">Miércoles</option>
+                                <option value="Jueves">Jueves</option>
+                                <option value="Viernes">Viernes</option>
+                                <option value="Sábado">Sábado</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="pass-time" class="block font-mono text-xs uppercase text-chalk-400 mb-1">Franja Horaria</label>
+                            <select id="pass-time" class="w-full bg-carbon-900 border border-white/15 px-4 py-3 text-sm text-chalk-100 focus:outline-none focus:border-volt-500">
+                                <option value="Mañana (07:00 - 12:00)">Mañana (07:00 - 12:00)</option>
+                                <option value="Mediodía (12:00 - 16:00)">Mediodía (12:00 - 16:00)</option>
+                                <option value="Tarde / Noche (17:00 - 22:00)" selected>Tarde / Noche (17:00 - 22:00)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="pass-interest" class="block font-mono text-xs uppercase text-chalk-400 mb-1">Actividad o Plan de Interés</label>
+                        <input type="text" id="pass-interest" value="Pase Libre + Sala de Musculación" class="w-full bg-carbon-900 border border-white/15 px-4 py-3 text-sm text-chalk-100 focus:outline-none focus:border-volt-500">
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-volt-500 hover:bg-volt-400 text-carbon-950 font-display font-black uppercase tracking-wider text-lg clip-btn transition-all">
+                        Generar Credencial Digital
+                    </button>
+                </form>
+            </div>
+
+            <!-- Paso 2: Credencial QR Generada -->
+            <div id="modal-step-pass" class="hidden text-center">
+                <div class="inline-block px-3 py-1 bg-volt-500 text-carbon-950 font-mono text-xs font-bold uppercase mb-3">
+                    ✓ PASE ACTIVO GENERADO
+                </div>
+                <h3 class="font-display font-black uppercase text-3xl text-chalk-100 mb-1" id="ticket-holder">LUCAS FERNÁNDEZ</h3>
+                <p class="font-mono text-xs text-chalk-400 mb-5" id="ticket-details">VIERNES • TARDE / NOCHE</p>
+
+                <!-- Credencial Visual con Código QR SVG -->
+                <div class="bg-chalk-100 text-carbon-950 p-5 max-w-xs mx-auto mb-6 border-4 border-volt-500">
+                    <div class="flex justify-between items-center border-b border-carbon-950/20 pb-2 mb-3 font-mono text-[10px] font-bold">
+                        <span>POWERGYM PALERMO</span>
+                        <span id="ticket-code">#PG-8492</span>
+                    </div>
+                    <!-- SVG QR Pattern realista -->
+                    <svg class="w-32 h-32 mx-auto my-2" viewBox="0 0 100 100" fill="#0B0B0D">
+                        <rect x="10" y="10" width="25" height="25" fill="none" stroke="#0B0B0D" stroke-width="5"/>
+                        <rect x="17" y="17" width="11" height="11"/>
+                        <rect x="65" y="10" width="25" height="25" fill="none" stroke="#0B0B0D" stroke-width="5"/>
+                        <rect x="72" y="17" width="11" height="11"/>
+                        <rect x="10" y="65" width="25" height="25" fill="none" stroke="#0B0B0D" stroke-width="5"/>
+                        <rect x="17" y="72" width="11" height="11"/>
+                        <rect x="45" y="12" width="8" height="8"/><rect x="45" y="28" width="8" height="14"/>
+                        <rect x="12" y="45" width="16" height="8"/><rect x="36" y="45" width="18" height="8"/>
+                        <rect x="64" y="45" width="10" height="18"/><rect x="80" y="45" width="10" height="8"/>
+                        <rect x="45" y="65" width="12" height="12"/><rect x="65" y="72" width="22" height="8"/>
+                        <rect x="45" y="82" width="25" height="8"/>
+                    </svg>
+                    <p class="font-mono text-[10px] uppercase font-bold mt-2">Presentá este código en recepción</p>
+                </div>
+
+                <button onclick="sendPassWhatsApp()" class="w-full py-3.5 bg-volt-500 hover:bg-volt-400 text-carbon-950 font-display font-black uppercase tracking-wider text-base clip-btn transition-all">
+                    Confirmar también por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT VANILLA (INTERACTIVIDAD COMPLETA)
+    =========================================== -->
+    <script>
+        const GYM_WHATSAPP = "5491155550888";
+
+        // Datos de Disciplinas
+        const disciplinesData = {
+            musculacion: {
+                title: "Musculación & Hipertrofia Mecánica",
+                subtitle: "Biomecánica de precisión y sobrecarga progresiva",
+                intensity: 85,
+                calories: "450 – 650 kcal / sesión",
+                coachNote: "Contamos con máquinas convergentes de carga a discos, mancuernas hasta 60 kg y 14 racks olímpicos para que nunca tengas que esperar turno.",
+                equipment: ["14 Racks Olímpicos", "Mancuernas 2.5 a 60 kg", "Máquinas Hammer & Technogym", "Poleas duales ajustables"],
+                image: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=80"
+            },
+            cross: {
+                title: "Cross Training & Acondicionamiento",
+                subtitle: "Potencia metabólica, gimnásticos y trabajo en equipo",
+                intensity: 95,
+                calories: "650 – 900 kcal / sesión",
+                coachNote: "WODs estructurados por bloques de fuerza y capacidad aeróbica, adaptables tanto para principiantes como para atletas competitivos.",
+                equipment: ["Concept2 Rowers & SkiErgs", "Assault AirBikes", "Rig de 18 metros", "Kettlebells & Wall Balls"],
+                image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=80"
+            },
+            halterofilia: {
+                title: "Halterofilia & Fuerza Máxima",
+                subtitle: "Arranque, envión y levantamientos básicos",
+                intensity: 90,
+                calories: "500 – 700 kcal / sesión",
+                coachNote: "Tarimas de madera y caucho de alta densidad con barras olímpicas masculinas (20 kg) y femeninas (15 kg) con rulemanes de aguja.",
+                equipment: ["8 Tarimas de Levantamiento", "Discos Calibrados Competencia", "Barras Olímpicas 20kg / 15kg", "Bloques de tracción"],
+                image: "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=1000&q=80"
+            },
+            boxeo: {
+                title: "Boxeo Técnico & Striking",
+                subtitle: "Coordinación, velocidad de reacción y descarga total",
+                intensity: 88,
+                calories: "600 – 850 kcal / sesión",
+                coachNote: "Clases dinámicas de 60 minutos combinando escuela de combate, trabajo en bolsas pesadas de cuero, manopleo con coach y acondicionamiento de core.",
+                equipment: ["Ring profesional elevado", "16 Bolsas pesadas de cuero", "Pera loca y cielotierra", "Zona de soga y agilidad"],
+                image: "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1000&q=80"
+            }
+        };
+
+        // Renderizar Panel de Disciplina
+        function renderDiscipline(key) {
+            const d = disciplinesData[key];
+            const panel = document.getElementById('discipline-panel');
+            panel.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-5 relative min-h-[280px] bg-carbon-950">
+                        <img src="${d.image}" onerror="this.src='https://placehold.co/800x600/141519/CCFF00?text=POWERGYM'" alt="${d.title}" class="w-full h-full object-cover opacity-85">
+                        <div class="absolute inset-0 bg-gradient-to-t from-carbon-900 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-carbon-800"></div>
+                    </div>
+                    <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="font-mono text-xs text-volt-500 uppercase tracking-wider">${d.subtitle}</span>
+                                <span class="font-mono text-xs px-3 py-1 bg-carbon-900 text-ember-500 border border-ember-500/30">🔥 ${d.calories}</span>
+                            </div>
+                            <h3 class="font-display font-black uppercase text-3xl sm:text-4xl text-chalk-100 mb-4">${d.title}</h3>
+                            <p class="text-chalk-300 text-sm sm:text-base leading-relaxed mb-6">${d.coachNote}</p>
+
+                            <!-- Medidor de Intensidad -->
+                            <div class="mb-6">
+                                <div class="flex justify-between font-mono text-xs mb-1.5">
+                                    <span class="text-chalk-400">ÍNDICE DE DEMANDA METABÓLICA</span>
+                                    <span class="text-volt-500 font-bold">${d.intensity}%</span>
+                                </div>
+                                <div class="w-full h-2 bg-carbon-950 overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-volt-500 to-ember-500" style="width: ${d.intensity}%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Equipamiento -->
+                            <div>
+                                <span class="font-mono text-xs uppercase text-chalk-400 block mb-2.5">EQUIPAMIENTO DESTACADO DEL SECTOR:</span>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    ${d.equipment.map(item => `
+                                        <div class="bg-carbon-900/90 border border-white/10 px-3.5 py-2 font-mono text-xs text-chalk-100 flex items-center gap-2">
+                                            <span class="w-1.5 h-1.5 bg-volt-500"></span>
+                                            <span>${item}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex justify-end">
+                            <button onclick="openTrialModal('${d.title}')" class="px-6 py-3 bg-volt-500 hover:bg-volt-400 text-carbon-950 font-display font-black uppercase tracking-wider text-sm clip-btn transition-all">
+                                Probar esta zona gratis →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        document.querySelectorAll('.disc-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.disc-btn').forEach(b => {
+                    b.classList.remove('bg-volt-500', 'text-carbon-950');
+                    b.classList.add('bg-carbon-800', 'text-chalk-300', 'border', 'border-white/10');
+                });
+                btn.classList.remove('bg-carbon-800', 'text-chalk-300', 'border', 'border-white/10');
+                btn.classList.add('bg-volt-500', 'text-carbon-950');
+                renderDiscipline(btn.dataset.disc);
+            });
+        });
+
+        // Grilla de Clases
+        const classesData = [
+            { day: "Lunes", time: "08:00", name: "Cross Training", coach: "Camila Vega", duration: "60 min", spots: 5 },
+            { day: "Lunes", time: "18:00", name: "Halterofilia", coach: "Martín Acosta", duration: "75 min", spots: 3 },
+            { day: "Lunes", time: "19:30", name: "Boxeo Técnico", coach: "Facundo Ríos", duration: "60 min", spots: 6 },
+            { day: "Martes", time: "09:00", name: "GAP & Core", coach: "Camila Vega", duration: "50 min", spots: 8 },
+            { day: "Martes", time: "18:30", name: "Cross Training", coach: "Camila Vega", duration: "60 min", spots: 2 },
+            { day: "Martes", time: "20:00", name: "Boxeo Técnico", coach: "Facundo Ríos", duration: "60 min", spots: 4 },
+            { day: "Miércoles", time: "08:00", name: "Cross Training", coach: "Camila Vega", duration: "60 min", spots: 7 },
+            { day: "Miércoles", time: "19:00", name: "Halterofilia", coach: "Martín Acosta", duration: "75 min", spots: 4 },
+            { day: "Jueves", time: "18:00", name: "Boxeo Técnico", coach: "Facundo Ríos", duration: "60 min", spots: 5 },
+            { day: "Jueves", time: "19:30", name: "Cross Training", coach: "Camila Vega", duration: "60 min", spots: 3 },
+            { day: "Viernes", time: "17:30", name: "Halterofilia", coach: "Martín Acosta", duration: "75 min", spots: 6 },
+            { day: "Viernes", time: "19:00", name: "Cross Training", coach: "Camila Vega", duration: "60 min", spots: 4 },
+            { day: "Sábado", time: "10:30", name: "Cross Training", coach: "Camila Vega", duration: "75 min", spots: 9 },
+            { day: "Sábado", time: "12:00", name: "Boxeo Técnico", coach: "Facundo Ríos", duration: "60 min", spots: 5 }
+        ];
+
+        let selectedDay = "Lunes";
+
+        function renderSchedule() {
+            const discFilter = document.getElementById('schedule-disc-filter').value;
+            const list = document.getElementById('schedule-list');
+
+            const filtered = classesData.filter(c => 
+                c.day === selectedDay && (discFilter === "Todas" || c.name === discFilter)
+            );
+
+            if (filtered.length === 0) {
+                list.innerHTML = `
+                    <div class="bg-carbon-900 border border-white/10 p-8 text-center font-mono text-sm text-chalk-400">
+                        No hay clases de ${discFilter} programadas el ${selectedDay}. Probá seleccionando "Todas las disciplinas" o acceso libre a sala.
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = filtered.map(c => `
+                <div class="bg-carbon-900 hover:bg-carbon-800/90 border border-white/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">
+                    <div class="flex flex-wrap sm:items-center gap-4 sm:gap-8">
+                        <span class="font-mono text-2xl font-bold text-volt-500">${c.time} HS</span>
+                        <div>
+                            <h4 class="font-display font-black uppercase text-2xl text-chalk-100 leading-none">${c.name}</h4>
+                            <span class="font-mono text-xs text-chalk-400">COACH: ${c.coach.toUpperCase()} • DURACIÓN: ${c.duration}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10">
+                        <span class="font-mono text-xs px-3 py-1 ${c.spots <= 3 ? 'bg-ember-500/20 text-ember-500' : 'bg-volt-500/15 text-volt-500'} font-bold">
+                            ${c.spots} CUPOS LIBRES
+                        </span>
+                        <button onclick="bookClass('${c.day}', '${c.time}', '${c.name}')" class="px-5 py-2.5 bg-chalk-100 hover:bg-volt-500 text-carbon-950 font-display font-bold uppercase tracking-wider text-sm transition-colors">
+                            Reservar Cupo
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.querySelectorAll('.day-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.day-btn').forEach(b => {
+                    b.classList.remove('bg-volt-500', 'text-carbon-950');
+                    b.classList.add('text-chalk-300');
+                });
+                btn.classList.remove('text-chalk-300');
+                btn.classList.add('bg-volt-500', 'text-carbon-950');
+                selectedDay = btn.dataset.day;
+                renderSchedule();
+            });
+        });
+
+        document.getElementById('schedule-disc-filter').addEventListener('change', renderSchedule);
+
+        // Calculadora de Macros y Plan
+        function calculatePlan(e) {
+            if (e) e.preventDefault();
+            const weight = parseFloat(document.getElementById('calc-weight').value) || 75;
+            const height = parseFloat(document.getElementById('calc-height').value) || 175;
+            const goal = document.getElementById('calc-goal').value;
+            const days = parseInt(document.getElementById('calc-days').value) || 4;
+
+            const heightM = height / 100;
+            const bmi = (weight / (heightM * heightM)).toFixed(1);
+
+            let baseKcal = weight * (28 + days * 1.5);
+            let proteinFactor = 2.0;
+            let planTitle = "Plan Full Power + Rutina Dividida";
+            let planDesc = "Combinación óptima de sobrecarga progresiva en sala y trabajo metabólico.";
+
+            if (goal === 'hipertrofia') {
+                baseKcal += 320;
+                proteinFactor = 2.1;
+                planTitle = "Plan Full Power + Hipertrofia Push/Pull/Legs";
+                planDesc = "Superávit calórico controlado con 4 sesiones semanales enfocadas en tensión mecánica y volumen.";
+            } else if (goal === 'definicion') {
+                baseKcal -= 420;
+                proteinFactor = 2.3;
+                planTitle = "Plan Full Power + Déficit & Cross Conditioning";
+                planDesc = "Alta ingesta proteica para blindar masa muscular mientras acelerás el gasto energético con sesiones HIIT.";
+            } else if (goal === 'fuerza') {
+                baseKcal += 200;
+                proteinFactor = 2.0;
+                planTitle = "Elite Performance + Bloque Halterofilia & Básicos";
+                planDesc = "Prioridad en levantamientos compuestos pesados (sentadilla, peso muerto, press) y recuperación completa.";
+            } else {
+                proteinFactor = 1.8;
+                planTitle = "Plan Full Power + Resistencia Híbrida";
+                planDesc = "Equilibrio entre fuerza funcional, ergómetros y sesiones de boxeo técnico.";
+            }
+
+            const kcal = Math.round(baseKcal);
+            const protein = Math.round(weight * proteinFactor);
+            const fats = Math.round(weight * 0.85);
+            const carbs = Math.max(80, Math.round((kcal - (protein * 4) - (fats * 9)) / 4));
+
+            document.getElementById('res-bmi-badge').textContent = `IMC: ${bmi}`;
+            document.getElementById('res-kcal').textContent = kcal.toLocaleString('es-AR');
+            document.getElementById('res-protein').textContent = `${protein}g`;
+            document.getElementById('res-carbs').textContent = `${carbs}g`;
+            document.getElementById('res-plan-title').textContent = planTitle;
+            document.getElementById('res-plan-desc').textContent = planDesc;
+        }
+
+        // Toggle Membresías Mensual / Trimestral
+        function setBilling(mode) {
+            const btnM = document.getElementById('billing-monthly');
+            const btnQ = document.getElementById('billing-quarterly');
+
+            if (mode === 'monthly') {
+                btnM.classList.add('bg-volt-500', 'text-carbon-950');
+                btnM.classList.remove('text-chalk-300');
+                btnQ.classList.remove('bg-volt-500', 'text-carbon-950');
+                btnQ.classList.add('text-chalk-300');
+            } else {
+                btnQ.classList.add('bg-volt-500', 'text-carbon-950');
+                btnQ.classList.remove('text-chalk-300');
+                btnM.classList.remove('bg-volt-500', 'text-carbon-950');
+                btnM.classList.add('text-chalk-300');
+            }
+
+            document.querySelectorAll('[data-price-monthly]').forEach((el, idx) => {
+                const price = mode === 'monthly' ? el.dataset.priceMonthly : el.dataset.priceQuarterly;
+                el.textContent = '$ ' + parseInt(price).toLocaleString('es-AR');
+                const note = document.getElementById(`billing-note-${idx + 1}`);
+                if (note) {
+                    note.textContent = mode === 'monthly' 
+                        ? '/ mes (Abono mensual)' 
+                        : '/ mes (Abonando trimestre con 20% OFF)';
+                }
+            });
+        }
+
+        // Modal & Generador de Credencial
+        let lastGeneratedPass = {};
+
+        function openTrialModal(interest = "Pase Libre + Sala de Musculación") {
+            const modal = document.getElementById('trial-modal');
+            document.getElementById('modal-step-form').classList.remove('hidden');
+            document.getElementById('modal-step-pass').classList.add('hidden');
+            document.getElementById('modal-title').textContent = "Reclamá tu Pase de Prueba";
+            document.getElementById('pass-interest').value = interest;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function bookClass(day, time, className) {
+            openTrialModal(`Clase de ${className} (${day} ${time} hs)`);
+            document.getElementById('pass-day').value = day;
+            document.getElementById('modal-title').textContent = "Reservar Cupo en Clase";
+        }
+
+        function selectPlan(planName) {
+            openTrialModal(`Alta Membresía: ${planName}`);
+            document.getElementById('modal-title').textContent = "Solicitar Membresía";
+        }
+
+        function closeTrialModal() {
+            const modal = document.getElementById('trial-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function generatePass(e) {
+            e.preventDefault();
+            const name = document.getElementById('pass-name').value.trim();
+            const day = document.getElementById('pass-day').value;
+            const time = document.getElementById('pass-time').value;
+            const interest = document.getElementById('pass-interest').value;
+            const code = "#PG-" + Math.floor(1000 + Math.random() * 9000);
+
+            lastGeneratedPass = { name, day, time, interest, code };
+
+            document.getElementById('ticket-holder').textContent = name.toUpperCase();
+            document.getElementById('ticket-details').textContent = `${day.toUpperCase()} • ${time.toUpperCase()}`;
+            document.getElementById('ticket-code').textContent = code;
+
+            document.getElementById('modal-step-form').classList.add('hidden');
+            document.getElementById('modal-step-pass').classList.remove('hidden');
+        }
+
+        function sendPassWhatsApp() {
+            const { name, day, time, interest, code } = lastGeneratedPass;
+            const msg = `¡Hola *PowerGym*! ⚡ Generé mi credencial desde la web:\n\n` +
+                `*Código:* ${code}\n` +
+                `*Nombre:* ${name}\n` +
+                `*Actividad / Plan:* ${interest}\n` +
+                `*Día y Franja:* ${day} — ${time}\n\n` +
+                `¡Nos vemos en el gimnasio!`;
+            window.open(`https://wa.me/${GYM_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDiscipline('musculacion');
+            renderSchedule();
+            calculatePlan();
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
